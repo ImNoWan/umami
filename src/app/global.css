@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap");
 :root {
   --zen-font-family: var(--font-inter), sans-serif;
 }
@@ -118,3 +119,64 @@ select:is(:-webkit-autofill, :autofill):focus {
     font-size: 12px;
   }
 }
+
+/* ---- Routebook skin: tokens only, so upstream syncs stay easy. The other
+   change is the chart colours in src/lib/constants.ts. ---- */
+:root,
+[data-theme="light"] {
+  --zen-surface: #ffffff;
+  --zen-surface-raised: oklch(98% 0.004 90);
+  --zen-surface-sunken: oklch(95% 0.006 90);
+  --zen-surface-overlay: #ffffff;
+  --zen-surface-inverted: oklch(18% 0 0);
+  --zen-fg: oklch(18% 0 0);
+  --zen-fg-muted: oklch(45% 0.006 90);
+  --zen-border: oklch(88% 0.006 90);
+  --zen-border-muted: oklch(93% 0.006 90);
+  --zen-border-strong: oklch(70% 0.006 90);
+  --zen-interactive-bg: oklch(95% 0.006 90);
+  --zen-interactive-bg-hover: oklch(95% 0.006 90);
+  --zen-interactive-bg-pressed: oklch(93% 0.006 90);
+  /* Selected states stay ink (Routebook rule); rust only on the focus ring. */
+  --zen-primary: oklch(18% 0 0);
+  --zen-primary-fg: oklch(98% 0.004 90);
+  --zen-focus-ring: oklch(45% 0.13 35);
+  --zen-status-success: oklch(45% 0.006 90);
+  --zen-status-success-bg: oklch(95% 0.006 90);
+  --zen-status-success-fg: oklch(18% 0 0);
+  --zen-status-error: oklch(38% 0.09 55);
+  --zen-status-error-bg: oklch(96% 0.03 65);
+  --zen-status-error-fg: oklch(38% 0.09 55);
+  --zen-radius: 12px;
+  --zen-shadow: 0 1px 2px oklch(18% 0 0 / 0.06);
+  --zen-font-family-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+[data-theme="dark"],
+.dark {
+  --zen-surface: oklch(22% 0.004 90);
+  --zen-surface-raised: oklch(18% 0 0);
+  --zen-surface-sunken: oklch(27% 0.004 90);
+  --zen-surface-overlay: oklch(22% 0.004 90);
+  --zen-surface-inverted: oklch(97% 0.004 90);
+  --zen-fg: oklch(97% 0.004 90);
+  --zen-fg-muted: oklch(74% 0.006 90);
+  --zen-border: oklch(36% 0.004 90);
+  --zen-border-muted: oklch(30% 0.004 90);
+  --zen-border-strong: oklch(50% 0.004 90);
+  --zen-interactive-bg: oklch(27% 0.004 90);
+  --zen-interactive-bg-hover: oklch(27% 0.004 90);
+  --zen-interactive-bg-pressed: oklch(30% 0.004 90);
+  --zen-primary: oklch(97% 0.004 90);
+  --zen-primary-fg: oklch(18% 0 0);
+  --zen-focus-ring: oklch(72% 0.12 35);
+  --zen-status-success: oklch(82% 0.006 90);
+  --zen-status-success-bg: oklch(27% 0.004 90);
+  --zen-status-success-fg: oklch(97% 0.004 90);
+  --zen-status-error: oklch(82% 0.08 60);
+  --zen-status-error-bg: oklch(28% 0.035 60);
+  --zen-status-error-fg: oklch(82% 0.08 60);
+}
+/* Cards and the metrics bar get Routebook's 20px card radius. */
+main [class*="Panel"], main [class*="panel"], main [class*="MetricsBar"] { border-radius: 20px; }
+/* Titles in Routebook's display face. */
+h1, h2, [class*="heading"][class*="xl"] { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400 !important; letter-spacing: 0; }

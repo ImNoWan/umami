@@ -244,22 +244,22 @@ export const ROLE_PERMISSIONS = {
 
 export const THEME_COLORS = {
   light: {
-    primary: '#2680eb',
-    text: '#838383',
-    line: '#d9d9d9',
-    fill: '#f9f9f9',
+    primary: '#151515',
+    text: '#6b6964',
+    line: '#ebe9e4',
+    fill: '#f3f1ec',
   },
   dark: {
-    primary: '#2680eb',
-    text: '#7b7b7b',
-    line: '#3a3a3a',
-    fill: '#191919',
+    primary: '#f4f3f0',
+    text: '#b3b1ac',
+    line: '#3b3a38',
+    fill: '#2b2b2a',
   },
 } as const;
 
 export const CHART_COLORS = [
-  '#2680eb',
-  '#9256d9',
+  '#151515',
+  '#963e26',
   '#44b556',
   '#e68619',
   '#e34850',
