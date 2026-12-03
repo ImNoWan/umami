@@ -243,14 +243,16 @@ export const ROLE_PERMISSIONS = {
 } as const;
 
 export const THEME_COLORS = {
+  // Data colours come from Routebook's day-route palette
+  // (routebook: src/lib/route-days.ts), as on its maps: rust first.
   light: {
-    primary: '#151515',
+    primary: '#8f331c',
     text: '#6b6964',
     line: '#ebe9e4',
     fill: '#f3f1ec',
   },
   dark: {
-    primary: '#f4f3f0',
+    primary: '#e58870',
     text: '#b3b1ac',
     line: '#3b3a38',
     fill: '#2b2b2a',
@@ -258,8 +260,12 @@ export const THEME_COLORS = {
 } as const;
 
 export const CHART_COLORS = [
-  '#151515',
-  '#963e26',
+  '#8f331c',
+  '#2f2e2a',
+  '#7d460b',
+  '#73716e',
+  '#6f1200',
+  '#978d82',
   '#44b556',
   '#e68619',
   '#e34850',

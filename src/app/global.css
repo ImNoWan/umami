@@ -120,8 +120,7 @@ select:is(:-webkit-autofill, :autofill):focus {
   }
 }
 
-/* ---- Routebook skin: tokens only, so upstream syncs stay easy. The other
-   change is the chart colours in src/lib/constants.ts. ---- */
+/* ---- Routebook skin (the only file besides lib/constants.ts colours) ---- */
 :root,
 [data-theme="light"] {
   --zen-surface: #ffffff;
@@ -141,12 +140,15 @@ select:is(:-webkit-autofill, :autofill):focus {
   --zen-primary: oklch(18% 0 0);
   --zen-primary-fg: oklch(98% 0.004 90);
   --zen-focus-ring: oklch(45% 0.13 35);
-  --zen-status-success: oklch(45% 0.006 90);
-  --zen-status-success-bg: oklch(95% 0.006 90);
-  --zen-status-success-fg: oklch(18% 0 0);
-  --zen-status-error: oklch(38% 0.09 55);
-  --zen-status-error-bg: oklch(96% 0.03 65);
-  --zen-status-error-fg: oklch(38% 0.09 55);
+  /* Changes: better in green, worse in rust, each on a tint, arrow kept so
+     colour is never the only cue. Green is not a Routebook token: a
+     deliberate departure for readability (see the fork's commit). */
+  --zen-status-success: oklch(42% 0.1 150);
+  --zen-status-success-bg: oklch(95% 0.035 150);
+  --zen-status-success-fg: oklch(42% 0.1 150);
+  --zen-status-error: oklch(45% 0.13 35);
+  --zen-status-error-bg: oklch(96% 0.03 35);
+  --zen-status-error-fg: oklch(45% 0.13 35);
   --zen-radius: 12px;
   --zen-shadow: 0 1px 2px oklch(18% 0 0 / 0.06);
   --zen-font-family-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -169,14 +171,86 @@ select:is(:-webkit-autofill, :autofill):focus {
   --zen-primary: oklch(97% 0.004 90);
   --zen-primary-fg: oklch(18% 0 0);
   --zen-focus-ring: oklch(72% 0.12 35);
-  --zen-status-success: oklch(82% 0.006 90);
-  --zen-status-success-bg: oklch(27% 0.004 90);
-  --zen-status-success-fg: oklch(97% 0.004 90);
-  --zen-status-error: oklch(82% 0.08 60);
-  --zen-status-error-bg: oklch(28% 0.035 60);
-  --zen-status-error-fg: oklch(82% 0.08 60);
+  --zen-status-success: oklch(80% 0.11 150);
+  --zen-status-success-bg: oklch(28% 0.04 150);
+  --zen-status-success-fg: oklch(80% 0.11 150);
+  --zen-status-error: oklch(72% 0.12 35);
+  --zen-status-error-bg: oklch(28% 0.04 35);
+  --zen-status-error-fg: oklch(72% 0.12 35);
 }
 /* Cards and the metrics bar get Routebook's 20px card radius. */
 main [class*="Panel"], main [class*="panel"], main [class*="MetricsBar"] { border-radius: 20px; }
 /* Titles in Routebook's display face. */
 h1, h2, [class*="heading"][class*="xl"] { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400 !important; letter-spacing: 0; }
+
+/* ---- Routebook restyle: layout details in Routebook's /admin style. ----
+   Hooks are Umami's own data-slot names, its MetricsBar module and the
+   card utility classes; if an Umami update moves them, the page falls
+   back to the recolour above, never breaks. */
+:root, [data-theme="light"] { --rb-accent: oklch(45% 0.13 35); --rb-mono: "JetBrains Mono", ui-monospace, monospace; }
+[data-theme="dark"], .dark { --rb-accent: oklch(72% 0.12 35); }
+
+/* Wordmark beside the mark: Instrument Serif like the app's top bar. */
+[class*="flex-row"] > svg[viewBox="4 5.5 24 20.5"] + * .font-bold,
+[class*="flex-row"] > svg[viewBox="4 5.5 24 20.5"] ~ .font-bold,
+[class*="flex-row"]:has(> svg[viewBox="4 5.5 24 20.5"]) .font-bold,
+[class*="flex-row"]:has(> * > svg[viewBox="4 5.5 24 20.5"]) .font-bold {
+  font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-size: 19px; letter-spacing: 0;
+}
+
+/* Cards and the key-figure strip: 20px corners, no shadow. */
+.bg-surface.border-edge[class*="rounded-[var(--zen-radius)]"] { border-radius: 20px; box-shadow: none; }
+
+/* Key figures: mono eyebrow label, mono value, plain mono change. */
+[class*="MetricsBar-module"] .justify-between > .font-bold {
+  font: 400 11px/1.3 var(--rb-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--zen-fg-muted);
+}
+[class*="MetricsBar-module"] .text-4xl {
+  font-family: var(--rb-mono); font-weight: 500; letter-spacing: -.02em; font-size: 32px; line-height: 1;
+}
+[class*="MetricsBar-module"] [style*="background"] {
+  font-family: var(--rb-mono); font-size: 12px; font-weight: 500; border-radius: 5px; padding: 2px 6px !important; gap: 4px;
+}
+[class*="MetricsBar-module"] > * { padding-block: 20px; }
+/* The picked figure: a 2px ink frame like /admin, not an underline. */
+[class*="MetricsBar-module"] [aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--zen-fg) !important; }
+
+/* Card titles in the display face, a touch smaller. */
+.bg-surface.border-edge h2 { font-size: 24px !important; line-height: 1.2; }
+
+/* Table headings (Path / Visitors …): mono eyebrows. */
+.bg-surface.border-edge .grid > .font-bold, .bg-surface.border-edge .grid > span.font-bold {
+  font: 400 11px/1.3 var(--rb-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--zen-fg-muted);
+}
+
+/* List rows: hairline between rows, hover edge to edge of the card,
+   numbers in mono (design rule 2026-11-26: no inset hover pill). */
+.bg-surface.border-edge [class*="hover:bg-surface-sunken"][class*="pl-2"].grid {
+  border-radius: 0; margin-inline: -32px; padding-left: 32px; padding-right: 32px;
+  border-bottom: 1px solid var(--zen-border-muted); min-height: 40px;
+}
+@media (max-width: 767px) {
+  .bg-surface.border-edge [class*="hover:bg-surface-sunken"][class*="pl-2"].grid { margin-inline: -20px; padding-left: 20px; padding-right: 20px; }
+}
+.bg-surface.border-edge [class*="hover:bg-surface-sunken"][class*="pl-2"].grid:hover { background: var(--zen-surface-sunken); }
+.bg-surface.border-edge [class*="hover:bg-surface-sunken"][class*="pl-2"].grid .font-bold,
+.bg-surface.border-edge [class*="hover:bg-surface-sunken"][class*="pl-2"].grid [class*="text-fg-muted"] { font-family: var(--rb-mono); font-weight: 500; }
+
+/* Side menu: rows run full width, the current page gets an ink edge
+   instead of a grey pill. */
+[data-slot="scroll-area-content"] a > [class*="rounded-[var(--zen-radius)]"],
+[data-slot="scroll-area-content"] a > div { border-radius: 0; }
+[data-slot="scroll-area-content"] a > .bg-surface-sunken { background: transparent; box-shadow: inset 2px 0 0 var(--zen-fg); }
+[data-slot="scroll-area-content"] a > div:hover { background: var(--zen-surface-sunken); }
+/* Section labels in the side menu (Traffic, Behavior …): mono eyebrows. */
+[data-slot="scroll-area-content"] .flex-col > span.font-bold,
+[data-slot="scroll-area-content"] .flex-col > div > span.font-bold:not(a span) {
+  font: 400 11px/1.3 var(--rb-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--zen-fg-muted);
+}
+
+/* Tabs: Routebook's 13px tabs. */
+[data-slot="tabs-trigger"] { font-size: 13px; }
+[data-slot="tabs-trigger"][data-active] { font-weight: 500; }
+
+/* Controls: 12px corners on buttons and selects under 40px tall. */
+[data-slot="select-trigger"], button.border { border-radius: 12px; }
