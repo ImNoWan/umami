@@ -224,6 +224,13 @@ export default withNextIntl({
   },
   basePath,
   output: isVercel ? undefined : 'standalone',
+  // Routebook: SKIP_LOCATION_HEADERS makes /api/send look visitors up in the
+  // GeoLite database, which the build downloads into ./geo (BUILD_GEO=1 on
+  // Vercel). Nothing imports it, so the trace has to be told to ship it.
+  outputFileTracingIncludes: {
+    '/api/send': ['./geo/**/*'],
+    '/api/record': ['./geo/**/*'],
+  },
   typescript: {
     ignoreBuildErrors: true,
   },
